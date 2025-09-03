@@ -1,0 +1,28 @@
+name: blast-motion-dashboard
+services:
+- name: web
+  source_dir: /
+  github:
+    repo: your-username/blastmotion
+    branch: main
+  run_command: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+  environment_slug: python
+  instance_count: 1
+  instance_size_slug: basic-xxs
+  envs:
+  - key: BLAST_USERNAME
+    scope: RUN_TIME
+    type: SECRET
+  - key: BLAST_PASSWORD
+    scope: RUN_TIME
+    type: SECRET
+  - key: BLAST_API_BASE_URL
+    scope: RUN_TIME
+    value: https://api.blastconnect.com
+  health_check:
+    http_path: /
+    initial_delay_seconds: 10
+    period_seconds: 10
+    timeout_seconds: 5
+    success_threshold: 1
+    failure_threshold: 3
